@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="paper-card p-5">
+            <h2 class="text-center mb-4" style="font-family: var(--font-accent); color: var(--muted-blue);">
+                Ceritakan Harimu...
+            </h2>
+            
+            <form method="POST" enctype="multipart/form-data">
+                {{ form.hidden_tag() }}
+                
+                <!-- Upload Area -->
+                <div class="mb-4 text-center">
+                    <label class="form-label d-block text-muted mb-2">Tempel Foto Kenangan</label>
+                    <div class="p-4 border rounded bg-light">
+                        {{ form.photo(class="form-control", style="border:none; background:transparent;") }}
+                    </div>
+                </div>
+
+                <!-- Mood Selector -->
+                <div class="mb-4">
+                    <label class="form-label text-muted">Bagaimana perasaanmu?</label>
+                    {{ form.mood(class="form-select text-center", style="font-family: var(--font-heading); font-size: 1.1rem;") }}
+                </div>
+
+                <!-- Caption Area -->
+                <div class="mb-5">
+                    <!-- Textarea dengan style garis-garis kertas -->
+                    {{ form.caption(class="form-control", placeholder="Mulai menulis di sini...", 
+                       style="background-image: linear-gradient(transparent, transparent 29px, #e1e1e1 30px); background-size: 100% 30px; line-height: 30px; border: none; resize: none; box-shadow: none;") }}
+                </div>
+
+                <div class="text-center">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-link text-muted me-2" style="text-decoration: none;">Batal</a>
+                    {{ form.submit(class="btn-vintage px-5") }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

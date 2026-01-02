@@ -1,0 +1,111 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital@0;1&family=Dancing+Script&display=swap');
+
+:root {
+    --dusty-blue: #B7C9D3;
+    --muted-blue: #AFC2D0;
+    --cream-paper: #F3EFE7;
+    --warm-beige: #E6DCCB;
+    --ink-brown: #6E6259;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Lora', serif;
+    --font-accent: 'Dancing Script', cursive;
+}
+
+body {
+    background-color: var(--cream-paper);
+    color: var(--ink-brown);
+    font-family: var(--font-body);
+    line-height: 1.8;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+    color: var(--ink-brown);
+    font-weight: 600;
+}
+
+a {
+    color: var(--ink-brown);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--dusty-blue);
+}
+
+/* Custom Utilities */
+.text-accent {
+    font-family: var(--font-accent);
+    font-size: 1.5rem;
+}
+
+.btn-vintage {
+    background-color: var(--muted-blue);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn-vintage:hover {
+    background-color: var(--dusty-blue);
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Card Styling (Scrapbook feel) */
+.paper-card {
+    background-color: white;
+    padding: 20px;
+    box-shadow: 2px 4px 15px rgba(110, 98, 89, 0.05);
+    border: 1px solid rgba(183, 201, 211, 0.3);
+    border-radius: 4px;
+    position: relative;
+    transition: transform 0.4s ease;
+}
+
+.paper-card:hover {
+    transform: translateY(-3px);
+}
+
+.photo-frame {
+    padding: 10px;
+    background-color: white;
+    border: 1px solid #ddd;
+    box-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: sepia(10%) contrast(90%); /* Vintage effect */
+}
+
+/* Form Styling */
+.form-control, .form-select {
+    background-color: rgba(255,255,255,0.5);
+    border: 1px solid var(--dusty-blue);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    color: var(--ink-brown);
+}
+
+.form-control:focus {
+    background-color: white;
+    border-color: var(--ink-brown);
+    box-shadow: none;
+}
+
+/* Mood Badge */
+.mood-badge {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted-blue);
+}

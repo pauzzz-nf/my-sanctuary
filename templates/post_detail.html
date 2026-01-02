@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mb-5">
+    <div class="col-md-9">
+        
+        <!-- Tombol Kembali -->
+        <div class="mb-4">
+            <a href="{{ url_for('dashboard') }}" class="text-muted fst-italic">&larr; Kembali ke Album</a>
+        </div>
+
+        <div class="paper-card p-0 overflow-hidden">
+            <!-- Foto Besar -->
+            <div class="photo-frame border-0 p-4 pb-0 text-center bg-white">
+                <img src="{{ url_for('static', filename='uploads/' + post.image_filename) }}" 
+                     class="img-fluid" 
+                     style="max-height: 600px; object-fit: contain;" 
+                     alt="Memory detail">
+            </div>
+
+            <div class="p-5">
+                <!-- Header: Tanggal & Mood -->
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom" style="border-color: var(--warm-beige) !important;">
+                    <span class="text-muted" style="font-family: var(--font-heading); font-size: 1.1rem;">
+                        {{ post.created_at.strftime('%A, %d %B %Y') }}
+                    </span>
+                    <span class="badge bg-light text-dark fw-normal border" style="font-family: var(--font-body); letter-spacing: 1px;">
+                        {{ post.mood }}
+                    </span>
+                </div>
+
+                <!-- Caption Full -->
+                <div class="content-body" style="font-size: 1.1rem; color: #4a4a4a; white-space: pre-wrap;">
+                    {{ post.caption }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Action -->
+        <div class="text-end mt-4">
+            <button type="button" class="btn btn-sm btn-outline-danger border-0" data-bs-toggle="modal" data-bs-target="#deleteModal" style="opacity: 0.6;">
+                Hapus Kenangan Ini
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0" style="background-color: var(--cream-paper);">
+            <div class="modal-body text-center p-5">
+                <h4 class="mb-3 font-heading">Hapus halaman ini?</h4>
+                <p class="text-muted mb-4">Kenangan yang dihapus tidak bisa dikembalikan lagi.</p>
+                <form action="{{ url_for('delete_post', post_id=post.id) }}" method="POST">
+                    <button type="button" class="btn btn-link text-muted" data-bs-dismiss="modal">Simpan</button>
+                    <button type="submit" class="btn btn-danger rounded-pill px-4">Ya, Hapus</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

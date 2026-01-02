@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="paper-card p-5 text-center" style="background-color: #F8F9FA;">
+            <h2 class="mb-4">Masuk</h2>
+            <p class="mb-4 text-muted">Tinggalkan kebisingan di luar.</p>
+            
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.email(class="form-control text-center", placeholder="Email") }}
+                </div>
+                <div class="mb-4">
+                    {{ form.password(class="form-control text-center", placeholder="Password") }}
+                </div>
+                {{ form.submit(class="btn-vintage w-100") }}
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

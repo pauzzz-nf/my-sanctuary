@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <!-- Sidebar Filter -->
+    <div class="col-md-3 mb-4">
+        <div class="sticky-top" style="top: 2rem;">
+            <h4 class="mb-4 font-heading" style="color: var(--ink-brown);">Katalog Arsip</h4>
+            
+            <!-- Filter Reset -->
+            <div class="mb-3">
+                <a href="{{ url_for('archive') }}" class="d-block py-2 text-muted {{ 'fw-bold' if not current_mood and not current_year }}">
+                    Semua Koleksi
+                </a>
+            </div>
+
+            <!-- Filter by Year -->
+            <div class="mb-4">
+                <h6 class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 1px;">Tahun</h6>
+                {% for year in years %}
+                <a href="{{ url_for('archive', year=year, mood=current_mood) }}" 
+                   class="d-block py-1 ps-2 border-start {{ 'border-primary text-primary fw-bold' if current_year == year|string else 'border-light text-muted' }}"
+                   style="border-width: 3px !important;">
+                    {{ year }}
+                </a>
+                {% endfor %}
+            </div>
+
+            <!-- Filter by Mood -->
+            <div>
+                <h6 class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 1px;">Perasaan</h6>
+                {% set mood_list = ['calm', 'happy', 'tired', 'sad', 'grateful'] %}
+                {% for m in mood_list %}
+                <a href="{{ url_for('archive', mood=m, year=current_year) }}" 
+                   class="d-block py-1 ps-2 border-start {{ 'border-primary text-primary fw-bold' if current_mood == m else 'border-light text-muted' }}"
+                   style="border-width: 3px !important; text-transform: capitalize;">
+                    {{ m }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid Hasil Arsip -->
+    <div class="col-md-9">
+        {% if posts %}
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+                {% for post in posts %}
+                <div class="col">
+                    <a href="{{ url_for('post_detail', post_id=post.id) }}" class="text-decoration-none">
+                        <div class="paper-card p-2 h-100 text-center hover-overlay">
+                            <div class="ratio ratio-1x1 mb-2 bg-light border">
+                                <img src="{{ url_for('static', filename='uploads/' + post.image_filename) }}" 
+                                     class="object-fit-cover w-100 h-100" 
+                                     alt="archive thumb">
+                            </div>
+                            <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                {{ post.created_at.strftime('%d %b') }}
+                            </small>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-5 border rounded bg-white mt-4">
+                <p class="text-muted fst-italic mb-0">Tidak ada lembaran yang ditemukan di rak ini.</p>
+                <a href="{{ url_for('archive') }}" class="small mt-2 d-inline-block">Reset Filter</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
